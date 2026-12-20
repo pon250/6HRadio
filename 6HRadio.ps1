@@ -1,11 +1,11 @@
 # --- 設定（ここだけ変えればOK） ---
-$Recent_Row     = 9   # RECENT の表示行数
-$max_Recent     = 10   # RECENT の保持件数
-$win_width      = 500  # 窓の横幅(px100%基準)
-$Initial_Volume = 75   # 初期音量（0～100）
-$fontsize       = 1.2  # フォントサイズ倍率（例: 1.0 = 標準, 1.2 = ちょい大きめ）
-$frontscreen    = 0    # 前面固定（1 = する, 0 = しない）
-$art_scale      = 3.0  # ジャケ絵サイズの倍率（約3倍）
+$Recent_Row     = 9
+$max_Recent     = 10
+$win_width      = 500
+$Initial_Volume = 75
+$fontsize       = 1.2
+$frontscreen    = 0
+$art_scale      = 3.0
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, PresentationCore
 
