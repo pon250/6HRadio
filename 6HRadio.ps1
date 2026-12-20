@@ -21,7 +21,7 @@ public static class DpiHelper {
 $scriptName = [System.IO.Path]::GetFileNameWithoutExtension($MyInvocation.MyCommand.Path)
 if ([string]::IsNullOrWhiteSpace($scriptName)) { $scriptName = "6HRadio" }
 
-$className = "6HRadioForm_" + [Guid]::NewGuid().ToString("N")
+$className = "HRadioForm_" + [Guid]::NewGuid().ToString("N")
 $code = @"
 using System;
 using System.Drawing;
