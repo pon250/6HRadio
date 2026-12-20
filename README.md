@@ -24,10 +24,18 @@ The source is included. Since it is written in PowerShell, you can open it, see 
 - Displays track information supplied in ICY stream metadata.
 - Looks up album artwork through the Apple iTunes Search API.
 - Keeps a short, in-session recent-track list.
-- Supports multiple stream URLs, trying the next URL when playback fails.
-- Provides play/pause, next-stream and volume controls.
+- Supports multiple stream URLs and automatically tries the next URL if playback becomes silent for a few seconds.
+- Stops playback if it remains silent through two complete rounds of the stream URL list.
+- Provides autoplay, play/pause, next-stream and volume controls.
 - Uses a lightweight Windows desktop UI rather than a browser-based player.
 - Includes an optional JScript launcher for starting the matching PowerShell script without showing a console window.
+
+### Controls
+
+- **Autoplay**: Toggles automatic playback.
+- **Play / Pause**: Starts or pauses playback.
+- **Next stream (→|)**: Moves to the next stream URL in the list.
+- **Silence handling**: If playback is silent for a few seconds, the player automatically tries the next stream URL. If it encounters silence through two complete rounds of URLs, playback stops.
 
 ### Files
 
@@ -123,10 +131,18 @@ Third-party services, stream URLs, trademarks, and any third-party material rema
 - ICYストリームメタデータから曲名などを表示
 - Apple iTunes Search APIを使ったアルバムジャケット検索
 - セッション中の最近再生された曲のリスト表示
-- 複数のストリームURL登録と、再生失敗時の次候補への切り替え
-- 再生・一時停止、次のストリーム、音量調整
+- 複数のストリームURL登録と、数秒間無音が続いた場合の自動切り替え
+- URLリストを2周しても無音の場合は再生を停止
+- 自動再生、再生・一時停止、次のストリーム、音量調整
 - ブラウザベースではない軽量なWindowsデスクトップUI
 - PowerShellのコンソールを表示せずに起動できる、任意のJScriptランチャー
+
+### 操作方法
+
+- **Autoplay（自動再生）**：自動再生のオン・オフを切り替えます。
+- **再生 / 一時停止**：再生と一時停止を切り替えます。
+- **→|（次のストリーム）**：リスト内の次のストリームURLに移動します。
+- **無音時の自動切り替え**：数秒間無音が続くと、自動的に次のストリームURLを試します。URLリストを2周しても無音の場合は、再生を停止します。
 
 ### ファイル
 
