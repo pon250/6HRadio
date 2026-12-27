@@ -116,6 +116,11 @@ Third-party services, stream URLs, trademarks, and any third-party material rema
 <a id="japanese"></a>
 ## 日本語
 
+### Version 0.6.1
+
+- ジャケット未取得時の `♪` 表示を、文字化けしにくいテキスト表示の `STAY TUNED` に変更。
+- プレースホルダーの文字サイズをWindowsのDPI倍率と `$fontsize` 設定に連動。
+
 **お湯を入れて3分でラーメン。AIとにらめっこして約6時間でネットラジオプレイヤー。**
 
 6HRadioは、AIコーディングを手伝ってもらいながら作った、小さなWindows用ネットラジオプレイヤーです。
