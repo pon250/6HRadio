@@ -1,4 +1,10 @@
-# --- 設定（ここだけ変えればOK） ---
+﻿############################
+#  6HRadio
+#  An Internet Radio Player Built in Just 6 Hours
+#  Version 0.6.1
+#  https://pon250.blogspot.com/
+############################
+# --- Settings ---
 $Recent_Row     = 9
 $max_Recent     = 10
 $win_width      = 500
@@ -109,7 +115,7 @@ public class $className : Form {
         TopMost = (frontScreen != 0);
         FormBorderStyle = FormBorderStyle.FixedToolWindow;
 
-        // --- 上段：左にジャケ写/音符 ＋ 右側に（上：曲名・歌手 ／ 下：隙間＋再生アイコン＋隙間＋Nextアイコン） ---
+        // --- Top section: artwork on the left, track info and controls on the right ---
         int baseArtSize = Math.Max((int)Math.Round(36 * scale), (int)Math.Round((double)(nowFont.Height * 3)));
         int artSize = (int)Math.Round(baseArtSize * aScale);
         int btnDiam = (int)Math.Round(38.0 * scale * Math.Max(1.0f, fScale * 0.9f));
@@ -161,7 +167,7 @@ public class $className : Form {
             SwitchNext();
         };
 
-        // 隙間 ＋ 再生ボタン ＋ 隙間 ＋ Nextボタン の中央寄せ配置
+        // Center the play and next buttons with spacing.
         btnRow.Controls.Add(playPauseBtn);
         btnRow.Controls.Add(nextBtn);
         btnRow.Resize += delegate {
@@ -186,7 +192,7 @@ public class $className : Form {
         topPanel.Controls.Add(rightArea);
         topPanel.Controls.Add(artHost);
 
-        // --- 2段目：URL表示（横幅いっぱい） ---
+        // --- Stream URL row ---
         Panel urlPanel = new Panel();
         urlPanel.Dock = DockStyle.Top;
         int urlRowHeight = (int)Math.Round((double)(subFont.Height + padY + 4 * scale));
@@ -201,14 +207,14 @@ public class $className : Form {
 
         urlPanel.Controls.Add(streamLabel);
 
-        // --- 3段目：再生履歴リスト ---
+        // --- Recent tracks list ---
         recentBox.Dock = DockStyle.Top;
         recentBox.Font = listFont;
         recentBox.IntegralHeight = false;
         recentBox.ItemHeight = recentBox.Font.Height + (int)Math.Round(4.0 * scale);
         recentBox.Height = recentBox.ItemHeight * Math.Max(1, recentRows) + (int)Math.Round(6.0 * scale);
 
-        // --- 最下段：音量ゲージ ---
+        // --- Volume control ---
         Panel volPanel = new Panel();
         volPanel.Dock = DockStyle.Bottom;
         int volHeight = (int)Math.Round(Math.Max(26.0 * scale, subFont.Height + 10.0 * scale));
@@ -249,7 +255,7 @@ public class $className : Form {
         int height = topPanel.Height + urlPanel.Height + recentBox.Height + volPanel.Height;
         ClientSize = new Size(width, height);
 
-        // 初期レイアウト確定後にボタン位置を再計算
+        // Recalculate button positions after the initial layout.
         btnRow.PerformLayout();
         int initGap = Math.Max((int)Math.Round(18.0 * scale), btnRow.ClientSize.Width / 8);
         int initTotalW = btnDiam * 2 + initGap;
@@ -258,7 +264,7 @@ public class $className : Form {
         playPauseBtn.Location = new Point(initStartX, initY);
         nextBtn.Location = new Point(initStartX + btnDiam + initGap, initY);
 
-        // レイアウト確定後に初期音量をセット（0リセット防止）
+        // Set the initial volume after layout to prevent it from resetting to zero.
         volBar.Value = clampedVol;
         volLabel.Text = clampedVol + "%";
         player.Volume = clampedVol / 100.0;
@@ -319,14 +325,36 @@ public class $className : Form {
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
             g.DrawImage(currentArtwork, new Rectangle(0, 0, w, h));
         } else {
-            // 取得失敗・未取得時は音符マーク（♪）のみ表示
-            float noteSize = Math.Max(14f, Math.Min(w, h) * 0.52f);
-            using (Font noteFont = new Font("Segoe UI Symbol", noteSize, System.Drawing.FontStyle.Regular))
-            using (SolidBrush noteBrush = new SolidBrush(System.Drawing.Color.FromArgb(90, 100, 115))) {
-                StringFormat sf = new StringFormat();
+            // White placeholder for artwork that has not loaded yet.
+            g.Clear(System.Drawing.Color.White);
+
+            float boxSize = Math.Min(w, h);
+            float mainSize = Math.Max(8f, boxSize * 0.15f * fScale);
+            float subSize = Math.Max(6f, boxSize * 0.045f * fScale);
+            RectangleF mainRect = new RectangleF(boxSize * 0.05f, h * 0.32f, w - boxSize * 0.10f, h * 0.24f);
+            RectangleF subRect = new RectangleF(boxSize * 0.05f, h * 0.76f, w - boxSize * 0.10f, h * 0.12f);
+
+            using (Font mainFont = new Font("Segoe UI", mainSize, System.Drawing.FontStyle.Bold))
+            using (Font subFont = new Font("Segoe UI", subSize, System.Drawing.FontStyle.Regular))
+            using (SolidBrush mainBrush = new SolidBrush(System.Drawing.Color.FromArgb(75, 86, 102)))
+            using (SolidBrush subBrush = new SolidBrush(System.Drawing.Color.FromArgb(115, 124, 137)))
+            using (StringFormat sf = new StringFormat()) {
                 sf.Alignment = StringAlignment.Center;
                 sf.LineAlignment = StringAlignment.Center;
-                g.DrawString("♪", noteFont, noteBrush, new RectangleF(0, 0, w, h), sf);
+                sf.FormatFlags = StringFormatFlags.NoWrap;
+
+                // Shrink the main text when needed, keeping a margin on both sides.
+                SizeF measured = g.MeasureString("STAY TUNED", mainFont);
+                float maxWidth = mainRect.Width;
+                if (measured.Width > maxWidth && measured.Width > 0) {
+                    float fittedSize = mainSize * maxWidth / measured.Width * 0.92f;
+                    using (Font fittedFont = new Font("Segoe UI", Math.Max(7f, fittedSize), System.Drawing.FontStyle.Bold)) {
+                        g.DrawString("STAY TUNED", fittedFont, mainBrush, mainRect, sf);
+                    }
+                } else {
+                    g.DrawString("STAY TUNED", mainFont, mainBrush, mainRect, sf);
+                }
+                g.DrawString("6HRadio", subFont, subBrush, subRect, sf);
             }
         }
     }
