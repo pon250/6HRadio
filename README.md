@@ -4,6 +4,11 @@
 
 ![6HRadio screenshot](screenshot.png)
 
+### Version 0.6.1
+
+- Replaced the `♪` artwork placeholder with a text-based `STAY TUNED` design to avoid character-display issues.
+- Scaled placeholder text using the Windows DPI scale and the `$fontsize` setting.
+
 <a id="english"></a>
 ## English
 
