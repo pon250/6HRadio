@@ -61,17 +61,20 @@ PowerShell 7 has not been tested and may not work.
 ### Getting started
 
 1. Download `6HRadio.ps1`, `6HRadio.js`, and `streams.txt` into the same folder.
-2. Edit `streams.txt` and add one or more HTTP/HTTPS radio stream URLs.
-3. Double-click `6HRadio.js` to launch without a visible PowerShell console, or run `6HRadio.ps1` directly.
+2. If Windows shows an **Unblock** checkbox or **Allow** option in the Properties of `6HRadio.ps1` or `6HRadio.js`, enable it and apply the change.
+3. Edit `streams.txt` and add one or more HTTP/HTTPS radio stream URLs.
+4. Double-click `6HRadio.js` to launch without a visible PowerShell console, or run `6HRadio.ps1` directly.
+
+If Microsoft Defender quarantines a file, check the detection name and the affected file. Do not add an exclusion or restore a file without first checking it, even if you suspect a false positive.
 
 The launcher is optional. It uses Windows Script Host (JScript), finds the PS1 file with the same base name as itself, and starts it. Keep the two files together and keep their base names identical.
 
 ### Stream list format
 
-Each non-empty line that does not begin with `#` is treated as a stream URL. The first line may optionally set the window title:
+Blank lines and lines beginning with `#` are ignored. Other lines are treated as stream URLs. The first line can optionally set the window title using `# title:`. The title can be a station name, playlist name, genre, or any label you like:
 
 ```text
-# title: https://example.com/
+# title: Your name (station, playlist, genre, etc.)
 https://stream.example.com/radio
 https://backup.example.com/radio
 ```
@@ -170,23 +173,33 @@ Third-party services, stream URLs, trademarks, and any third-party material rema
 
 PowerShell 7ではテストしていません。動作しない可能性があります。
 
-### 起動方法
+### 初回起動前の確認
 
 1. `6HRadio.ps1`、`6HRadio.js`、`streams.txt`を同じフォルダにダウンロードします。
-2. `streams.txt`を編集して、HTTP/HTTPS形式のラジオストリームURLを1つ以上登録します。
-3. コンソールを表示せずに起動する場合は`6HRadio.js`をダブルクリックします。直接起動する場合は`6HRadio.ps1`を実行してください。
+2. `6HRadio.ps1` と `6HRadio.js` をそれぞれ右クリックして「プロパティ」を開きます。
+3. 「全般」タブの一番下に「許可する」または「ブロックの解除」が表示されている場合は、チェックを入れて「適用」をクリックします。
+4. `streams.txt`を編集して、HTTP/HTTPS形式のラジオストリームURLを1つ以上登録します。
+
+Microsoft Defenderがファイルを隔離した場合は、検出名と対象ファイルを確認してください。誤検知が疑われる場合も、内容を確認せずに除外設定を追加したり、ファイルを復元したりしないでください。
+
+### 起動方法
+
+- コンソールを表示せずに起動する場合は、`6HRadio.js`をダブルクリックします。
+- 直接起動する場合は、`6HRadio.ps1`を実行してください。
 
 JScriptランチャーは任意です。ランチャーとPS1ファイルは同じフォルダに置き、ベース名を同じにしてください。
 
 ### streams.txtの書式
 
-空行と`#`で始まる行を除き、各行をストリームURLとして扱います。最初の行には、ウィンドウタイトルを指定することもできます。
+空行と`#`で始まる行は無視されます。それ以外の行はストリームURLとして扱われます。最初の行には、`# title:`に続けてウィンドウタイトルを指定できます。ラジオ局名、プレイリスト名、ジャンル名など、お好みの名前を設定してください。
 
 ```text
-# title: https://example.com/
+# title: お好みの名前（ラジオ局名、プレイリスト名、ジャンル名など）
 https://stream.example.com/radio
 https://backup.example.com/radio
 ```
+
+同梱のサンプルでは、Flashback AlternativesのWebサイトURLをタイトルとして設定し、同局のストリームURLを登録しています。タイトルにWebサイトURLを指定しても、そのWebサイト自体を再生するわけではありません。
 
 複数のURLは接続先の候補として扱います。同じ放送局・同じ番組が配信されている保証はありません。放送局側で配信サーバーやURLが変更されることがあります。URLが使えなくなった場合や別の番組が流れる場合は、放送局の公式サイトで最新の配信先を確認してください。
 
